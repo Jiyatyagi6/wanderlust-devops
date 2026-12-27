@@ -32,25 +32,23 @@ function signin() {
   };
 
   return (
-    <div className="m-4 flex-grow cursor-default bg-white py-4">
+    <div className="glass m-4 w-11/12 max-w-3xl flex-grow cursor-default self-center rounded-2xl px-2 py-8 text-light-primary dark:text-dark-primary">
       <div className="mb-4 flex justify-center">
         <div className="flex w-full items-center justify-center">
-          <h2 className="w-3/4 text-center text-lg font-bold text-black sm:text-xl">
-            Sign in to WanderLust
-          </h2>
+          <h2 className="w-3/4 text-center text-lg font-bold sm:text-xl">Sign in to WanderLust</h2>
         </div>
       </div>
       <div className="m-2 mt-8 flex flex-col items-center justify-center gap-2">
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full md:w-3/4 lg:w-2/5">
+        <form onSubmit={handleSubmit(onSubmit)} className="w-full md:w-3/4">
           <div className="mb-2">
             <input
               {...register('email')}
               type="email"
               placeholder="Email"
-              className="w-full rounded-lg bg-zinc-100 p-3 font-normal placeholder:text-sm placeholder:text-neutral-500"
+              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-orange-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-zinc-900/70 dark:placeholder:text-neutral-400"
             />
             {errors.email && (
-              <p className="p-3 text-xs text-red-500">{`${errors.email.message}`}</p>
+              <p className="p-3 text-xs text-red-700 dark:text-red-400">{`${errors.email.message}`}</p>
             )}
           </div>
 
@@ -59,17 +57,17 @@ function signin() {
               {...register('password')}
               type="password"
               placeholder="Password"
-              className="w-full rounded-lg bg-zinc-100 p-3 font-normal placeholder:text-sm placeholder:text-neutral-500"
+              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-orange-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-zinc-900/70 dark:placeholder:text-neutral-400"
             />
             {errors.password && (
-              <p className="p-3 text-xs text-red-500">{`${errors.password.message}`}</p>
+              <p className="p-3 text-xs text-red-700 dark:text-red-400">{`${errors.password.message}`}</p>
             )}
           </div>
 
           <button
             disabled={isSubmitting}
             type="submit"
-            className="flex w-full items-center justify-center rounded-lg bg-neutral-800 p-3 text-base font-medium text-light disabled:bg-neutral-600 sm:text-lg sm:font-semibold"
+            className="btn-orange flex w-full items-center justify-center rounded-lg p-3 text-base font-medium disabled:opacity-60 sm:text-lg sm:font-semibold"
           >
             Log In
           </button>
@@ -77,7 +75,10 @@ function signin() {
         <div className="mt-2 flex w-5/6 flex-col items-center justify-center gap-4 text-center text-sm font-normal sm:text-base">
           <p>
             Don't have an account?
-            <Link to={'/signup'} className="text-blue-600 hover:text-blue-500">
+            <Link
+              to={'/signup'}
+              className="font-semibold text-orange-700 hover:underline dark:text-orange-400"
+            >
               {' '}
               Sign up now
             </Link>
@@ -88,7 +89,7 @@ function signin() {
 
         <Link
           to={'/google-auth'}
-          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4  border-gray-300 p-3 text-center hover:bg-gray-50 md:w-3/4 lg:w-2/5"
+          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4  border-zinc-400/50 bg-white/70 p-3 text-center text-zinc-900 hover:bg-white md:w-3/4"
         >
           <img className="h-4 w-6 pl-1 sm:h-5 sm:w-10" src={AddGoogleIcon} />
           <span className="text-sm sm:text-base">Continue with Google</span>
@@ -96,7 +97,7 @@ function signin() {
 
         <Link
           to={'/github-auth'}
-          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4 border-gray-300 p-3 text-center hover:bg-gray-50 md:w-3/4 lg:w-2/5"
+          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4 border-zinc-400/50 bg-white/70 p-3 text-center text-zinc-900 hover:bg-white md:w-3/4"
         >
           <img className="h-4 w-6 sm:h-5 sm:w-10" src={AddGithubIcon} />
           <span className="text-sm sm:text-base">Continue with Github</span>

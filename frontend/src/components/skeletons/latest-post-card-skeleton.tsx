@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export const LatestPostCardSkeleton = () => {
   return (
-    <div className="rounded-lg bg-light p-3 dark:bg-dark-card" data-testid="latestpostcardskeleton">
+    <div className="glass rounded-2xl p-3" data-testid="latestpostcardskeleton">
       <div className="flex">
         <div className="mb-2 flex flex-1 flex-wrap gap-2">
           {Array(3)

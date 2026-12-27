@@ -1,18 +1,39 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import HomePage from '@/pages/home-page';
 import AddBlog from '@/pages/add-blog';
 import DetailsPage from '@/pages/details-page';
-import ScrollToTop from '@/components/scroll-to-top';
+import GlassBackground from '@/components/glass-background';
 import Footer from '@/layouts/footer-layout';
 import SignIn from '@/pages/signin-page';
 import SignUp from '@/pages/signup-page';
 
-function App() {
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="flex min-h-screen flex-col">
-        <Routes>
+    <motion.div
+      className="fixed inset-x-0 top-0 z-50 h-1.5 origin-left bg-gradient-to-r from-zinc-400 via-orange-400 to-orange-600"
+      style={{ scaleX }}
+    />
+  );
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+      <motion.div
+        key={location.pathname}
+        className="flex flex-1 flex-col"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -40 }}
+        transition={{ duration: 0.35, ease: 'easeInOut' }}
+      >
+        <Routes location={location}>
           <Route path="/">
             <Route index element={<HomePage />} />
             <Route path="add-blog" element={<AddBlog />} />
@@ -21,9 +42,23 @@ function App() {
             <Route path="signup" element={<SignUp />} />
           </Route>
         </Routes>
-        <Footer />
-      </div>
-    </BrowserRouter>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <GlassBackground />
+        <ScrollProgress />
+        <div className="relative flex min-h-screen flex-col overflow-x-clip">
+          <AnimatedRoutes />
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

@@ -20,7 +20,7 @@ export default function CategoryPill({ category, disabled, selected = false }: C
   return (
     <span
       className={twMerge(
-        'cursor-pointer rounded-3xl px-3 py-1 text-xs font-medium text-light-primary/80 dark:text-dark-primary/80 ',
+        'inline-block cursor-pointer rounded-3xl px-3 py-1 text-xs font-medium text-light-primary/90 transition-transform duration-300 hover:scale-110 dark:text-dark-primary/90',
         disabled ? disabledColor : getSelectedColor(selected)
       )}
     >

@@ -45,7 +45,7 @@ const ModalComponent: React.FC<ModalProps> = ({
                               key={imageUrl}
                               className={`aspect-square cursor-pointer overflow-clip border ${
                                 selectedImage === imageUrl
-                                  ? 'border-4 border-blue-300'
+                                  ? 'border-4 border-orange-500'
                                   : 'border-slate-300'
                               } rounded-md`}
                               onClick={() => handleImageSelect(imageUrl)}
@@ -66,7 +66,7 @@ const ModalComponent: React.FC<ModalProps> = ({
                   <button
                     type="button"
                     name="imageLink"
-                    className="active:scale-click inline-flex w-full justify-center rounded-md bg-light-primary px-3 py-2 text-sm font-semibold text-light shadow-sm hover:bg-light-secondary dark:bg-dark-primary dark:text-dark dark:hover:bg-dark-secondary sm:ml-3 sm:w-auto"
+                    className="active:scale-click btn-orange inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold sm:ml-3 sm:w-auto"
                     onClick={handleSelector}
                   >
                     Select

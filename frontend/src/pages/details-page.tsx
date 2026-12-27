@@ -32,10 +32,14 @@ export default function DetailsPage() {
 
   if (!loading)
     return (
-      <div className="flex-grow bg-light dark:bg-dark">
+      <div className="flex-grow">
         <div className="relative flex flex-col">
-          <img src={post.imageLink} alt={post.title} className="h-80 w-full object-cover md:h-96" />
-          <div className="absolute left-0 top-0 h-full w-full bg-slate-950/60"></div>
+          <img
+            src={post.imageLink}
+            alt={post.title}
+            className="h-80 w-full object-cover grayscale md:h-96"
+          />
+          <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-orange-950/40"></div>
           <div className="absolute top-12 w-full cursor-pointer justify-start px-2 text-lg text-slate-50 md:top-20 md:px-8 md:text-xl lg:px-12 lg:text-2xl">
             <img
               src={navigateBackWhiteIcon}
@@ -58,7 +62,7 @@ export default function DetailsPage() {
             </p>
           </div>
         </div>
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-y-4 px-4 py-10">
+        <div className="glass mx-4 my-10 flex max-w-4xl flex-col items-center gap-y-4 rounded-2xl p-6 md:p-10 lg:mx-auto">
           <div>
             <p className="leading-7 text-light-secondary dark:text-dark-secondary md:text-lg">
               {post.description}

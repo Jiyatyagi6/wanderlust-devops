@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import Reveal from '@/components/reveal';
 import Post from '@/types/post-type';
 import formatPostTime from '@/utils/format-post-time';
 import CategoryPill from '@/components/category-pill';
@@ -9,19 +11,19 @@ export default function PostCard({ post, testId = 'postcard' }: { post: Post } &
   const navigate = useNavigate();
   const slug = createSlug(post.title);
   return (
-    <div
-      className={`active:scale-click group w-full md:w-1/2 lg:w-1/3 xl:w-1/4`}
-      data-testid={testId}
-    >
-      <div
-        className={`mb-4 cursor-pointer rounded-lg bg-light shadow-md dark:bg-dark-card ${'md:mr-8 md:mt-4'}`}
+    <Reveal className="group w-full md:w-1/2 lg:w-1/3 xl:w-1/4" testId={testId}>
+      <motion.div
+        className="glass glass-shine mb-4 cursor-pointer rounded-2xl transition-shadow duration-300 hover:shadow-2xl hover:shadow-orange-500/40 md:mr-8 md:mt-4"
+        whileHover={{ y: -12, rotate: -1 }}
+        whileTap={{ scale: 0.96 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 18 }}
         onClick={() => navigate(`/details-page/${slug}/${post._id}`, { state: { post } })}
       >
-        <div className="h-48 w-full overflow-hidden">
+        <div className="h-48 w-full overflow-hidden rounded-t-2xl">
           <img
             src={post.imageLink}
             alt={post.title}
-            className={`sm:group-hover:scale-hover h-full w-full rounded-t-lg object-cover transition-transform ease-in-out`}
+            className="h-full w-full object-cover grayscale-[60%] transition duration-700 ease-out group-hover:scale-125 group-hover:grayscale-0"
           />
         </div>
         <div className="p-3">
@@ -40,7 +42,7 @@ export default function PostCard({ post, testId = 'postcard' }: { post: Post } &
             ))}
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </Reveal>
   );
 }

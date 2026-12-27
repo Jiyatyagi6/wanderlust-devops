@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 export const FeaturedPostCardSkeleton = () => {
   return (
     <div
-      className="flex flex-col rounded-lg bg-light dark:bg-dark-card sm:flex-row"
+      className="glass flex flex-col rounded-2xl sm:flex-row"
       data-testid="featurepostcardskeleton"
     >
       {/* Image */}
