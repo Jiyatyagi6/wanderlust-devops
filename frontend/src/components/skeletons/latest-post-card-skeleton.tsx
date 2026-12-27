@@ -10,16 +10,16 @@ export const LatestPostCardSkeleton = () => {
             .map((_, index) => (
               <Skeleton
                 key={index}
-                className="h-6 w-16 rounded-full bg-slate-200 dark:bg-slate-700"
+                className="h-6 w-16 rounded-full bg-night-200 dark:bg-night-700"
               />
             ))}
         </div>
       </div>
       <div className="mb-2">
-        <Skeleton className="h-6 w-11/12 bg-slate-200 dark:bg-slate-700" />
-        <Skeleton className="mt-2 h-4 w-2/3 bg-slate-200 dark:bg-slate-700" />
+        <Skeleton className="h-6 w-11/12 bg-night-200 dark:bg-night-700" />
+        <Skeleton className="mt-2 h-4 w-2/3 bg-night-200 dark:bg-night-700" />
       </div>
-      <Skeleton className="h-3 w-1/3 bg-slate-200 dark:bg-slate-700" />
+      <Skeleton className="h-3 w-1/3 bg-night-200 dark:bg-night-700" />
     </div>
   );
 };

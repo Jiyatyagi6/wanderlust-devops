@@ -1,9 +1,11 @@
+import { useLayoutEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import HomePage from '@/pages/home-page';
 import AddBlog from '@/pages/add-blog';
 import DetailsPage from '@/pages/details-page';
 import GlassBackground from '@/components/glass-background';
+import Intro from '@/components/intro';
 import Footer from '@/layouts/footer-layout';
 import SignIn from '@/pages/signin-page';
 import SignUp from '@/pages/signup-page';
@@ -14,7 +16,7 @@ function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed inset-x-0 top-0 z-50 h-1.5 origin-left bg-gradient-to-r from-zinc-400 via-orange-400 to-orange-600"
+      className="fixed inset-x-0 top-0 z-50 h-1.5 origin-left bg-gradient-to-r from-coral-600 via-coral-400 to-spark-400"
       style={{ scaleX }}
     />
   );
@@ -47,10 +49,22 @@ function AnimatedRoutes() {
   );
 }
 
+// Pages without the theme switch must also open in the saved theme
+function useSavedTheme() {
+  useLayoutEffect(() => {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  }, []);
+}
+
 function App() {
+  useSavedTheme();
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <Intro />
         <GlassBackground />
         <ScrollProgress />
         <div className="relative flex min-h-screen flex-col overflow-x-clip">

@@ -39,15 +39,15 @@ export default function DetailsPage() {
             alt={post.title}
             className="h-80 w-full object-cover grayscale md:h-96"
           />
-          <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-orange-950/40"></div>
-          <div className="absolute top-12 w-full cursor-pointer justify-start px-2 text-lg text-slate-50 md:top-20 md:px-8 md:text-xl lg:px-12 lg:text-2xl">
+          <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-t from-night-950/90 via-night-950/50 to-coral-950/40"></div>
+          <div className="absolute top-12 w-full cursor-pointer justify-start px-2 text-lg text-night-50 md:top-20 md:px-8 md:text-xl lg:px-12 lg:text-2xl">
             <img
               src={navigateBackWhiteIcon}
               className="active:scale-click h-5 w-10"
               onClick={() => navigate(-1)}
             />
           </div>
-          <div className="absolute bottom-6 w-full max-w-xl px-4 text-slate-50 md:bottom-8 md:max-w-3xl md:px-8 lg:bottom-12 lg:max-w-5xl lg:px-12">
+          <div className="absolute bottom-6 w-full max-w-xl px-4 text-night-50 md:bottom-8 md:max-w-3xl md:px-8 lg:bottom-12 lg:max-w-5xl lg:px-12">
             <div className="mb-4 flex space-x-2">
               {post.categories.map((category: string, idx: number) => (
                 <CategoryPill key={idx} category={category} />

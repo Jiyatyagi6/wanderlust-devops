@@ -7,6 +7,7 @@ import {
   useReducedMotion,
   useTransform,
 } from 'framer-motion';
+import OrbitPlane from '@/components/orbit-plane';
 import { destinations } from '@/constants/destinations';
 
 const count = destinations.length;
@@ -49,7 +50,7 @@ export default function DestinationWheel() {
     <motion.div
       role="group"
       aria-label="Choose a destination"
-      className="absolute inset-0 cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      className="absolute inset-0 isolate cursor-grab touch-pan-y select-none active:cursor-grabbing"
       onHoverStart={() => setPaused(true)}
       onHoverEnd={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -69,13 +70,17 @@ export default function DestinationWheel() {
       }}
     >
       {/* Coloured light behind the centre card */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute left-1/2 top-24 -ml-[210px] h-[420px] w-[420px] rounded-full opacity-50 blur-3xl md:-ml-[320px] md:w-[640px]"
-        initial={false}
-        animate={{ backgroundColor: current.glow }}
-        transition={{ duration: 1 }}
-      />
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={current.name}
+          aria-hidden="true"
+          className={`absolute left-1/2 top-24 -ml-[210px] h-[420px] w-[420px] rounded-full blur-3xl md:-ml-[320px] md:w-[640px] ${current.glow}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.5 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1 }}
+        />
+      </AnimatePresence>
 
       {/* Tiles on the arc */}
       <motion.div
@@ -100,7 +105,7 @@ export default function DestinationWheel() {
               transition={{ type: 'spring', stiffness: 70, damping: 16 }}
               onClick={() => !dragged.current && goTo(index)}
             >
-              <span className="block h-full w-full overflow-hidden rounded-3xl border-4 border-zinc-200/90 bg-zinc-700 shadow-2xl shadow-black/50 transition duration-300 group-hover:-translate-y-2 group-hover:border-orange-400 group-focus-visible:border-orange-400 md:rounded-[2.5rem] md:border-8">
+              <span className="block h-full w-full overflow-hidden rounded-3xl border-4 border-night-200/90 bg-night-700 shadow-2xl shadow-black/50 transition duration-300 group-hover:-translate-y-2 group-hover:border-spark-400 group-focus-visible:border-spark-400 md:rounded-[2.5rem] md:border-8">
                 <img
                   src={place.image}
                   alt=""
@@ -113,14 +118,16 @@ export default function DestinationWheel() {
         })}
       </motion.div>
 
+      <OrbitPlane />
+
       {/* Large glass card in the centre */}
       <motion.div
-        className="glass-dark absolute left-1/2 top-28 -ml-[92px] h-[270px] w-[184px] rounded-[2rem] p-2 md:-ml-[125px] md:h-[350px] md:w-[250px]"
+        className="glass-dark absolute left-1/2 top-28 z-[1] -ml-[92px] h-[270px] w-[184px] rounded-[2rem] p-2 md:-ml-[125px] md:h-[350px] md:w-[250px]"
         initial={{ opacity: 0, y: 80 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 80, damping: 14 }}
       >
-        <div className="relative h-full w-full overflow-hidden rounded-3xl bg-zinc-800">
+        <div className="relative h-full w-full overflow-hidden rounded-3xl bg-night-800">
           <AnimatePresence initial={false}>
             <motion.img
               key={current.name}
@@ -135,7 +142,7 @@ export default function DestinationWheel() {
               transition={{ duration: 0.8, ease: 'easeOut' }}
             />
           </AnimatePresence>
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent px-3 pb-4 pt-14 text-center">
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night-950 via-night-950/80 to-transparent px-3 pb-4 pt-14 text-center">
             <motion.div
               key={current.name}
               aria-live={autoTurn ? 'off' : 'polite'}
@@ -144,14 +151,14 @@ export default function DestinationWheel() {
               transition={{ delay: 0.2, duration: 0.5 }}
             >
               <div className="font-display text-2xl md:text-3xl">{current.name}</div>
-              <div className="mt-1 text-xs text-zinc-200 md:text-sm">{current.tagline}</div>
+              <div className="mt-1 text-xs text-night-200 md:text-sm">{current.tagline}</div>
             </motion.div>
           </div>
         </div>
       </motion.div>
 
       {/* Previous and next */}
-      <div className="absolute left-1/2 top-[394px] flex -translate-x-1/2 gap-3 md:top-[474px]">
+      <div className="absolute left-1/2 top-[394px] z-[3] flex -translate-x-1/2 gap-3 md:top-[474px]">
         {[
           { label: 'Previous destination', arrow: '←', move: -1 },
           { label: 'Next destination', arrow: '→', move: 1 },
@@ -160,7 +167,7 @@ export default function DestinationWheel() {
             key={label}
             type="button"
             aria-label={label}
-            className="glass-dark h-11 w-11 rounded-full text-lg transition-colors hover:bg-orange-500 hover:text-zinc-950"
+            className="glass-dark h-11 w-11 rounded-full text-lg transition-colors hover:bg-coral-500 hover:text-night-950"
             onClick={() => goTo(active + move)}
           >
             {arrow}

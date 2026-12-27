@@ -147,7 +147,7 @@ function AddBlog() {
               <input
                 type="checkbox"
                 name="isFeaturedPost"
-                className="ml-2 h-5 w-5 cursor-pointer rounded-full accent-orange-500"
+                className="ml-2 h-5 w-5 cursor-pointer rounded-full accent-coral-500"
                 checked={formData.isFeaturedPost}
                 onChange={handleCheckboxChange}
               />
@@ -163,7 +163,7 @@ function AddBlog() {
               name="title"
               placeholder="Travel Bucket List for this Year"
               autoComplete="off"
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-orange-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-zinc-900/70 dark:text-slate-50 dark:placeholder:text-dark-tertiary"
+              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
               value={formData.title}
               onChange={handleInputChange}
             />
@@ -177,7 +177,7 @@ function AddBlog() {
               name="description"
               placeholder="Start writing here&hellip;"
               rows={5}
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-orange-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-zinc-900/70 dark:text-slate-50 dark:placeholder:text-dark-tertiary"
+              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
               value={formData.description}
               onChange={handleInputChange}
             />
@@ -191,7 +191,7 @@ function AddBlog() {
               type="text"
               name="authorName"
               placeholder="Shree Sharma"
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-orange-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-zinc-900/70 dark:text-slate-50 dark:placeholder:text-dark-tertiary"
+              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
               value={formData.authorName}
               onChange={handleInputChange}
             />
@@ -211,13 +211,13 @@ function AddBlog() {
               name="imageLink"
               placeholder="https://&hellip;"
               autoComplete="off"
-              className="w-3/4 rounded-lg bg-white/70 p-3 outline-none ring-orange-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-zinc-900/70 dark:text-slate-50 dark:placeholder:text-dark-tertiary lg:w-10/12"
+              className="w-3/4 rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary lg:w-10/12"
               value={formData.imageLink}
               onChange={handleInputChange}
             />
             <button
               type="button"
-              className="lg:text-md active:scale-click btn-orange w-1/4 rounded-lg text-xs md:text-sm lg:w-2/12 lg:px-4 lg:py-3"
+              className="lg:text-md active:scale-click btn-brand w-1/4 rounded-lg text-xs md:text-sm lg:w-2/12 lg:px-4 lg:py-3"
               onClick={() => {
                 setmodal(true);
               }}
@@ -248,7 +248,7 @@ function AddBlog() {
 
           <button
             type="submit"
-            className="active:scale-click btn-orange flex w-full items-center justify-center rounded-lg px-12 py-3 text-base font-semibold md:mx-1 md:w-fit"
+            className="active:scale-click btn-brand flex w-full items-center justify-center rounded-lg px-12 py-3 text-base font-semibold md:mx-1 md:w-fit"
           >
             Post blog
           </button>

@@ -16,7 +16,7 @@ export default function FeaturedPostCard({
   return (
     <Reveal from="left" testId={testId}>
       <motion.div
-        className="glass glass-shine group flex h-auto cursor-pointer flex-col gap-2 rounded-2xl transition-shadow duration-300 hover:shadow-2xl hover:shadow-orange-500/40 sm:h-48 sm:flex-row"
+        className="glass glass-shine group flex h-auto cursor-pointer flex-col gap-2 rounded-2xl transition-shadow duration-300 hover:shadow-2xl hover:shadow-coral-500/40 sm:h-48 sm:flex-row"
         whileHover={{ scale: 1.02, x: 8 }}
         whileTap={{ scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}

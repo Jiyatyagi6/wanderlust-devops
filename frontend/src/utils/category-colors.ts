@@ -1,19 +1,19 @@
 type CategoryColors = Map<string, [string, string]>;
 
-const selected = 'bg-orange-500 text-zinc-950 dark:text-zinc-950 ring-2 ring-orange-300';
+const selected = 'bg-coral-500 text-night-950 dark:text-night-950 ring-2 ring-coral-300';
 
 const categoryColors: CategoryColors = new Map([
-  ['Travel', ['bg-orange-200 dark:bg-orange-900', selected]],
-  ['Nature', ['bg-zinc-300 dark:bg-zinc-700', selected]],
-  ['City', ['bg-orange-100 dark:bg-amber-900', selected]],
-  ['Adventure', ['bg-orange-300 dark:bg-orange-800', selected]],
-  ['Beaches', ['bg-stone-300 dark:bg-stone-600', selected]],
-  ['Landmarks', ['bg-zinc-400/70 dark:bg-zinc-600', selected]],
+  ['Travel', ['bg-coral-200 dark:bg-coral-900', selected]],
+  ['Nature', ['bg-night-300 dark:bg-night-700', selected]],
+  ['City', ['bg-spark-200 dark:bg-spark-800', selected]],
+  ['Adventure', ['bg-coral-300 dark:bg-coral-800', selected]],
+  ['Beaches', ['bg-night-300 dark:bg-night-600', selected]],
+  ['Landmarks', ['bg-night-400/70 dark:bg-night-600', selected]],
 ]);
 
 export const categories: string[] = Array.from(categoryColors.keys());
 
 export function getCategoryColors(category: string): [string, string] {
   const colorTuple: [string, string] | undefined = categoryColors.get(category);
-  return colorTuple ?? ['bg-zinc-300 dark:bg-zinc-700', selected];
+  return colorTuple ?? ['bg-night-300 dark:bg-night-700', selected];
 }

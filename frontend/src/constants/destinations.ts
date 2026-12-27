@@ -4,7 +4,7 @@ export interface Destination {
   name: string;
   tagline: string;
   image: string;
-  glow: string;
+  glow: string; // colour of the light behind the card, from tailwind.config.js
   focus?: string; // which part of the photo to keep in view
 }
 
@@ -15,13 +15,38 @@ export const destinations: Destination[] = [
     name: 'Bali',
     tagline: 'Temples on still water',
     image: imageUrls[1],
-    glow: '#f97316',
+    glow: 'bg-coral-500',
     focus: '78% 50%',
   },
-  { name: 'London', tagline: 'City lights by the Thames', image: imageUrls[2], glow: '#a1a1aa' },
-  { name: 'Bora Bora', tagline: 'Huts above the lagoon', image: imageUrls[3], glow: '#fb923c' },
-  { name: 'Sunset Pier', tagline: 'A slow walk into dusk', image: imageUrls[4], glow: '#ea580c' },
-  { name: 'Maldives', tagline: 'An island of your own', image: imageUrls[5], glow: '#d4d4d8' },
-  { name: 'Snow Peaks', tagline: 'First light on the ridge', image: imageUrls[6], glow: '#fdba74' },
-  { name: 'Alpine Lake', tagline: 'Clear water, tall pines', image: imageUrls[0], glow: '#c2410c' },
+  {
+    name: 'London',
+    tagline: 'City lights by the Thames',
+    image: imageUrls[2],
+    glow: 'bg-night-400',
+  },
+  {
+    name: 'Bora Bora',
+    tagline: 'Huts above the lagoon',
+    image: imageUrls[3],
+    glow: 'bg-spark-500',
+  },
+  {
+    name: 'Sunset Pier',
+    tagline: 'A slow walk into dusk',
+    image: imageUrls[4],
+    glow: 'bg-coral-600',
+  },
+  { name: 'Maldives', tagline: 'An island of your own', image: imageUrls[5], glow: 'bg-night-500' },
+  {
+    name: 'Snow Peaks',
+    tagline: 'First light on the ridge',
+    image: imageUrls[6],
+    glow: 'bg-coral-300',
+  },
+  {
+    name: 'Alpine Lake',
+    tagline: 'Clear water, tall pines',
+    image: imageUrls[0],
+    glow: 'bg-spark-700',
+  },
 ];

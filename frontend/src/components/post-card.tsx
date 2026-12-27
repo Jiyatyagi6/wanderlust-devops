@@ -1,48 +1,79 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import Reveal from '@/components/reveal';
+import { motion, useSpring } from 'framer-motion';
 import Post from '@/types/post-type';
 import formatPostTime from '@/utils/format-post-time';
 import CategoryPill from '@/components/category-pill';
 import { createSlug } from '@/utils/slug-generator';
 import { TestProps } from '@/types/test-props';
 
-export default function PostCard({ post, testId = 'postcard' }: { post: Post } & TestProps) {
+interface PostCardProps extends TestProps {
+  post: Post;
+  active: boolean; // true for the card in the centre of the carousel
+  onSelect: () => void;
+}
+
+// One card of the carousel. The centre card opens its post, and a side card moves to the centre.
+export default function PostCard({ post, active, onSelect, testId = 'postcard' }: PostCardProps) {
   const navigate = useNavigate();
   const slug = createSlug(post.title);
+  // The centre card leans towards the mouse
+  const rotateX = useSpring(0, { stiffness: 180, damping: 18 });
+  const rotateY = useSpring(0, { stiffness: 180, damping: 18 });
+  const lieFlat = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
+  const open = () => navigate(`/details-page/${slug}/${post._id}`, { state: { post } });
+
   return (
-    <Reveal className="group w-full md:w-1/2 lg:w-1/3 xl:w-1/4" testId={testId}>
+    <div data-testid={testId}>
       <motion.div
-        className="glass glass-shine mb-4 cursor-pointer rounded-2xl transition-shadow duration-300 hover:shadow-2xl hover:shadow-orange-500/40 md:mr-8 md:mt-4"
-        whileHover={{ y: -12, rotate: -1 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-        onClick={() => navigate(`/details-page/${slug}/${post._id}`, { state: { post } })}
+        role="link"
+        aria-label={post.title}
+        tabIndex={active ? 0 : -1}
+        className={`glass-shine card-depth group cursor-pointer rounded-3xl border bg-night-50 transition-colors duration-300 dark:bg-night-800 ${
+          active ? 'border-coral-400' : 'border-white/60 dark:border-white/10'
+        }`}
+        style={{ rotateX, rotateY, transformPerspective: 900 }}
+        onPointerMove={(event) => {
+          if (!active || event.pointerType !== 'mouse') return;
+          const box = event.currentTarget.getBoundingClientRect();
+          rotateY.set(((event.clientX - box.left) / box.width - 0.5) * 22);
+          rotateX.set(((event.clientY - box.top) / box.height - 0.5) * -22);
+        }}
+        onPointerLeave={lieFlat}
+        onClick={active ? open : onSelect}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && active) open();
+        }}
       >
-        <div className="h-48 w-full overflow-hidden rounded-t-2xl">
+        <div className="h-52 w-full overflow-hidden rounded-t-3xl md:h-60">
           <img
             src={post.imageLink}
             alt={post.title}
-            className="h-full w-full object-cover grayscale-[60%] transition duration-700 ease-out group-hover:scale-125 group-hover:grayscale-0"
+            draggable={false}
+            className={`h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110 ${
+              active ? '' : 'grayscale'
+            }`}
           />
         </div>
-        <div className="p-3">
+        <div className="p-4 md:p-5">
           <div className="mb-1 text-xs text-light-info dark:text-dark-info">
             {post.authorName} • {formatPostTime(post.timeOfPost)}
           </div>
-          <h2 className="mb-2 line-clamp-1 text-base font-semibold text-light-title dark:text-dark-title">
+          <h2 className="mb-2 line-clamp-1 text-lg font-semibold text-light-title dark:text-dark-title">
             {post.title}
           </h2>
           <p className="line-clamp-2 text-sm text-light-description dark:text-dark-description">
             {post.description}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex h-7 flex-wrap gap-2 overflow-hidden">
             {post.categories.map((category, index) => (
               <CategoryPill key={`${category}-${index}`} category={category} />
             ))}
           </div>
         </div>
       </motion.div>
-    </Reveal>
+    </div>
   );
 }

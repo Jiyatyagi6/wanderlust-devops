@@ -24,7 +24,7 @@ const ModalComponent: React.FC<ModalProps> = ({
           role="dialog"
           aria-modal="false"
         >
-          <div className="fixed inset-0 bg-slate-800/50 bg-opacity-75 transition-opacity"></div>
+          <div className="fixed inset-0 bg-night-800/50 bg-opacity-75 transition-opacity"></div>
 
           <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
             <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
@@ -45,8 +45,8 @@ const ModalComponent: React.FC<ModalProps> = ({
                               key={imageUrl}
                               className={`aspect-square cursor-pointer overflow-clip border ${
                                 selectedImage === imageUrl
-                                  ? 'border-4 border-orange-500'
-                                  : 'border-slate-300'
+                                  ? 'border-4 border-coral-500'
+                                  : 'border-night-300'
                               } rounded-md`}
                               onClick={() => handleImageSelect(imageUrl)}
                             >
@@ -66,14 +66,14 @@ const ModalComponent: React.FC<ModalProps> = ({
                   <button
                     type="button"
                     name="imageLink"
-                    className="active:scale-click btn-orange inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold sm:ml-3 sm:w-auto"
+                    className="active:scale-click btn-brand inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold sm:ml-3 sm:w-auto"
                     onClick={handleSelector}
                   >
                     Select
                   </button>
                   <button
                     type="button"
-                    className="active:scale-click mt-3 inline-flex w-full justify-center rounded-md bg-light px-3 py-2 text-sm font-semibold text-light-primary shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-200 dark:bg-dark dark:text-dark-primary dark:hover:bg-dark-secondary/25 sm:mt-0 sm:w-auto"
+                    className="active:scale-click mt-3 inline-flex w-full justify-center rounded-md bg-light px-3 py-2 text-sm font-semibold text-light-primary shadow-sm ring-1 ring-inset ring-night-300 hover:bg-night-200 dark:bg-dark dark:text-dark-primary dark:hover:bg-dark-secondary/25 sm:mt-0 sm:w-auto"
                     onClick={() => {
                       setModal(false);
                     }}

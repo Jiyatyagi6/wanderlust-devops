@@ -45,7 +45,7 @@ function signin() {
               {...register('email')}
               type="email"
               placeholder="Email"
-              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-orange-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-zinc-900/70 dark:placeholder:text-neutral-400"
+              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-coral-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-night-900/70 dark:placeholder:text-neutral-400"
             />
             {errors.email && (
               <p className="p-3 text-xs text-red-700 dark:text-red-400">{`${errors.email.message}`}</p>
@@ -57,7 +57,7 @@ function signin() {
               {...register('password')}
               type="password"
               placeholder="Password"
-              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-orange-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-zinc-900/70 dark:placeholder:text-neutral-400"
+              className="w-full rounded-lg bg-white/70 p-3 font-normal outline-none ring-coral-500 placeholder:text-sm placeholder:text-neutral-600 focus:ring-2 dark:bg-night-900/70 dark:placeholder:text-neutral-400"
             />
             {errors.password && (
               <p className="p-3 text-xs text-red-700 dark:text-red-400">{`${errors.password.message}`}</p>
@@ -67,7 +67,7 @@ function signin() {
           <button
             disabled={isSubmitting}
             type="submit"
-            className="btn-orange flex w-full items-center justify-center rounded-lg p-3 text-base font-medium disabled:opacity-60 sm:text-lg sm:font-semibold"
+            className="btn-brand flex w-full items-center justify-center rounded-lg p-3 text-base font-medium disabled:opacity-60 sm:text-lg sm:font-semibold"
           >
             Log In
           </button>
@@ -77,7 +77,7 @@ function signin() {
             Don't have an account?
             <Link
               to={'/signup'}
-              className="font-semibold text-orange-700 hover:underline dark:text-orange-400"
+              className="font-semibold text-coral-700 hover:underline dark:text-coral-400"
             >
               {' '}
               Sign up now
@@ -89,7 +89,7 @@ function signin() {
 
         <Link
           to={'/google-auth'}
-          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4  border-zinc-400/50 bg-white/70 p-3 text-center text-zinc-900 hover:bg-white md:w-3/4"
+          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4  border-night-400/50 bg-white/70 p-3 text-center text-night-900 hover:bg-white md:w-3/4"
         >
           <img className="h-4 w-6 pl-1 sm:h-5 sm:w-10" src={AddGoogleIcon} />
           <span className="text-sm sm:text-base">Continue with Google</span>
@@ -97,7 +97,7 @@ function signin() {
 
         <Link
           to={'/github-auth'}
-          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4 border-zinc-400/50 bg-white/70 p-3 text-center text-zinc-900 hover:bg-white md:w-3/4"
+          className="flex w-full items-center justify-center space-x-2 rounded-lg border-2 border-b-4 border-night-400/50 bg-white/70 p-3 text-center text-night-900 hover:bg-white md:w-3/4"
         >
           <img className="h-4 w-6 sm:h-5 sm:w-10" src={AddGithubIcon} />
           <span className="text-sm sm:text-base">Continue with Github</span>

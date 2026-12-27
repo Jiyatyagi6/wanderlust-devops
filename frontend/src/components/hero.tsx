@@ -14,16 +14,16 @@ function hero() {
         preserveAspectRatio="xMidYMax slice"
       >
         <path
-          className="fill-zinc-800"
+          className="fill-night-800"
           d="M0 330 L150 220 L270 290 L430 150 L560 230 L720 70 L880 220 L1010 140 L1180 280 L1300 210 L1440 310 V480 H0 Z"
         />
         <path
-          className="fill-zinc-900"
+          className="fill-night-900"
           d="M0 400 L190 310 L340 370 L540 250 L720 180 L900 260 L1090 360 L1260 300 L1440 390 V480 H0 Z"
         />
       </svg>
       <DestinationWheel />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-transparent px-4 pb-6 pt-8 text-center md:pb-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center bg-gradient-to-t from-night-950 via-night-950/80 to-transparent px-4 pb-6 pt-8 text-center md:pb-8">
         <h1 aria-label={title} className="font-display text-4xl drop-shadow-lg md:text-6xl">
           {title.split(' ').map((word, index) => (
             <motion.span
@@ -39,7 +39,7 @@ function hero() {
           ))}
         </h1>
         <motion.p
-          className="mb-4 mt-2 max-w-xl text-sm text-zinc-200 md:text-base"
+          className="mb-4 mt-2 max-w-xl text-sm text-night-200 md:text-base"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 0.8, ease: 'easeOut' }}
@@ -48,13 +48,26 @@ function hero() {
         </motion.p>
         <motion.button
           type="button"
-          className="btn-orange pointer-events-auto rounded-full px-6 py-2.5 font-semibold"
+          className="btn-brand pointer-events-auto rounded-full px-6 py-2.5 font-semibold"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          onClick={() => document.getElementById('stories')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })}
         >
           Let's go!
         </motion.button>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-8 left-16 hidden items-center gap-3 text-sm text-night-300 lg:flex"
+      >
+        <span className="flex h-10 w-6 justify-center rounded-full border border-night-400 pt-2">
+          <motion.span
+            className="h-2 w-1 rounded-full bg-spark-400"
+            animate={{ y: [0, 14, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </span>
+        Scroll to explore
       </div>
     </>
   );

@@ -12,12 +12,12 @@
 
   /* Frosted glass: see-through colour + blur + thin bright border */
   .glass {
-    @apply border border-white/70 bg-white/60 shadow-lg shadow-zinc-900/10 backdrop-blur-md dark:border-white/10 dark:bg-zinc-800/60 dark:shadow-black/30;
+    @apply border border-white/70 bg-white/60 shadow-lg shadow-night-900/10 backdrop-blur-md dark:border-white/10 dark:bg-night-800/60 dark:shadow-black/30;
   }
 
   /* Darker glass for text on top of the header photo */
   .glass-dark {
-    @apply border border-white/20 bg-zinc-900/50 shadow-xl shadow-black/30 backdrop-blur-md;
+    @apply border border-white/20 bg-night-900/50 shadow-xl shadow-black/30 backdrop-blur-md;
   }
 
   /* A strip of light that slides across the glass on hover */
@@ -26,14 +26,44 @@
   }
   .glass-shine::after {
     content: '';
-    @apply pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-700 dark:via-orange-200/20;
+    @apply pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-700 dark:via-coral-200/20;
   }
   .glass-shine:hover::after {
     left: 150%;
   }
 
-  .btn-orange {
-    @apply bg-orange-500 text-zinc-950 shadow-lg shadow-orange-500/30 transition-colors hover:bg-orange-400;
+  /* Letters with thickness: thin copies of the shape, one behind the other */
+  .text-depth {
+    filter: drop-shadow(0.012em 0.014em 0 theme('colors.coral.900'))
+      drop-shadow(0.012em 0.014em 0 theme('colors.coral.900'))
+      drop-shadow(0.012em 0.014em 0 theme('colors.coral.950'))
+      drop-shadow(0.03em 0.06em 0.05em rgb(0 0 0 / 0.45));
+  }
+
+  /* A card with a thick lower edge */
+  .card-depth {
+    box-shadow:
+      0 2px 0 theme('colors.night.300'),
+      0 4px 0 theme('colors.night.300'),
+      0 7px 0 theme('colors.night.400'),
+      0 34px 50px -12px rgb(0 0 0 / 0.45);
+  }
+  .dark .card-depth {
+    box-shadow:
+      0 2px 0 theme('colors.night.600'),
+      0 4px 0 theme('colors.night.700'),
+      0 7px 0 theme('colors.night.900'),
+      0 34px 50px -12px rgb(0 0 0 / 0.7);
+  }
+
+  /* Only the edges of the letters */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px theme('colors.coral.500');
+  }
+
+  .btn-brand {
+    @apply bg-coral-500 text-night-950 shadow-lg shadow-coral-500/30 transition-colors hover:bg-coral-400;
   }
 
   @media (prefers-reduced-motion: reduce) {
