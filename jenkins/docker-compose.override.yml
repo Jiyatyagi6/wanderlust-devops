@@ -1,0 +1,12 @@
+services:
+  jenkins-master:
+    image: jenkins/jenkins:lts-jdk21
+    ports: !override
+      - "8081:8080"
+      - "50000:50000"
+  jenkins-agent:
+    build: ./agent
+    image: wanderlust-jenkins-agent
+    volumes:
+      - /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro
+      - ${HOME}/DevOps-Projects/DevOps-Project-39/wanderlust-3tier-project:${HOME}/DevOps-Projects/DevOps-Project-39/wanderlust-3tier-project:ro

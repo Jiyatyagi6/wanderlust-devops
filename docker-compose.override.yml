@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    ports: !override
+      - "27018:27017"
+  backend:
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+      - ACCESS_TOKEN_EXPIRES_IN=1d
+      - REFRESH_TOKEN_EXPIRES_IN=7d
+      - ACCESS_COOKIE_MAXAGE=86400000
+      - REFRESH_COOKIE_MAXAGE=604800000
