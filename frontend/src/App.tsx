@@ -7,6 +7,8 @@ import DetailsPage from '@/pages/details-page';
 import GlassBackground from '@/components/glass-background';
 import Intro from '@/components/intro';
 import Footer from '@/layouts/footer-layout';
+import AboutPage from '@/pages/about-page';
+import NotFound from '@/pages/not-found-page';
 import SignIn from '@/pages/signin-page';
 import SignUp from '@/pages/signup-page';
 
@@ -30,10 +32,10 @@ function AnimatedRoutes() {
       <motion.div
         key={location.pathname}
         className="flex flex-1 flex-col"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -40 }}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25, ease: 'easeInOut' }}
       >
         <Routes location={location}>
           <Route path="/">
@@ -42,6 +44,8 @@ function AnimatedRoutes() {
             <Route path="details-page/:title/:postId" element={<DetailsPage />} />
             <Route path="signin" element={<SignIn />} />
             <Route path="signup" element={<SignUp />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </motion.div>

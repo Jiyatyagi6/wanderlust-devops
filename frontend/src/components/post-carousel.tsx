@@ -7,6 +7,7 @@ import {
   useReducedMotion,
   useTransform,
 } from 'framer-motion';
+import Dots from '@/components/dots';
 import PostCard from '@/components/post-card';
 import Post from '@/types/post-type';
 
@@ -56,9 +57,6 @@ export default function PostCarousel({ posts }: { posts: Post[] }) {
     const half = Math.floor(count / 2);
     return ((distance + half + count) % count) - half;
   };
-
-  const arrow =
-    'glass grid h-12 w-12 place-items-center rounded-full text-xl text-night-900 transition-colors hover:bg-coral-500 dark:text-night-50 dark:hover:bg-coral-500 dark:hover:text-night-950';
 
   return (
     <section
@@ -118,37 +116,16 @@ export default function PostCarousel({ posts }: { posts: Post[] }) {
         </motion.div>
       </motion.div>
 
-      <div className="flex items-center justify-center gap-4">
-        <button
-          type="button"
-          aria-label="Previous post"
-          className={arrow}
-          onClick={() => goTo(active - 1)}
-        >
-          ←
-        </button>
-        <div aria-live={autoSlide ? 'off' : 'polite'} className="w-16 text-center tabular-nums">
-          <span className="font-display text-2xl text-coral-700 dark:text-coral-400">
-            {active + 1}
-          </span>
-          <span className="text-night-600 dark:text-night-300"> / {count}</span>
-        </div>
-        <button
-          type="button"
-          aria-label="Next post"
-          className={arrow}
-          onClick={() => goTo(active + 1)}
-        >
-          →
-        </button>
+      <div className="flex items-center justify-center px-4">
+        <Dots labels={posts.map((post) => post.title)} active={active} onSelect={goTo} />
         {!reducedMotion && (
           <button
             type="button"
             aria-label={playing ? 'Stop automatic sliding' : 'Start automatic sliding'}
-            className={arrow}
+            className="grid h-11 w-9 shrink-0 place-items-center text-night-500 transition-colors hover:text-coral-500 dark:text-night-300"
             onClick={() => setPlaying(!playing)}
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
               <path d={playing ? 'M7 5h4v14H7z M13 5h4v14h-4z' : 'M8 5l11 7-11 7z'} />
             </svg>
           </button>

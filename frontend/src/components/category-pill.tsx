@@ -7,7 +7,12 @@ interface CategoryPillProps extends React.HTMLAttributes<HTMLSpanElement> {
   disabled?: boolean;
 }
 
-export default function CategoryPill({ category, disabled, selected = false }: CategoryPillProps) {
+export default function CategoryPill({
+  category,
+  disabled,
+  selected = false,
+  className,
+}: CategoryPillProps) {
   const disabledColor: string =
     'opacity-50 bg-light-primary/10 dark:bg-dark-primary/10 dark:text-dark-primary/50 cursor-not-allowed';
 
@@ -20,8 +25,9 @@ export default function CategoryPill({ category, disabled, selected = false }: C
   return (
     <span
       className={twMerge(
-        'inline-block cursor-pointer rounded-3xl px-3 py-1 text-xs font-medium text-light-primary/90 transition-transform duration-300 hover:scale-110 dark:text-dark-primary/90',
-        disabled ? disabledColor : getSelectedColor(selected)
+        'inline-block rounded-3xl px-3 py-1 text-xs font-medium text-light-primary/90 dark:text-dark-primary/90',
+        disabled ? disabledColor : getSelectedColor(selected),
+        className
       )}
     >
       {category}

@@ -8,6 +8,7 @@ const categoryColors: CategoryColors = new Map([
   ['City', ['bg-spark-200 dark:bg-spark-800', selected]],
   ['Adventure', ['bg-coral-300 dark:bg-coral-800', selected]],
   ['Beaches', ['bg-night-300 dark:bg-night-600', selected]],
+  ['Mountains', ['bg-spark-200 dark:bg-spark-800', selected]],
   ['Landmarks', ['bg-night-400/70 dark:bg-night-600', selected]],
 ]);
 

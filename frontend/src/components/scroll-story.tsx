@@ -201,12 +201,12 @@ function MovingStory() {
       ref={section}
       id="journey"
       aria-label="The journey"
-      className="relative h-[420vh] bg-night-950 text-night-50"
+      className="relative h-[300vh] bg-night-950 text-night-50"
     >
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden px-4 pb-6 pt-10 md:px-16 md:pb-8 md:pt-14">
         <div
           aria-hidden="true"
-          className="absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-coral-600/25 blur-3xl"
+          className="soft-light absolute -right-40 top-10 h-[520px] w-[520px] text-coral-600/40"
         />
         <div className="relative grid min-h-0 flex-1 grid-rows-[52%_1fr] gap-6 md:grid-cols-2 md:grid-rows-1 md:gap-14">
           <div className="glass-dark rounded-[2rem] p-2 md:order-2 md:p-3">
@@ -238,9 +238,9 @@ function MovingStory() {
         <button
           type="button"
           className="relative mt-2 self-center rounded-full px-4 py-2 text-sm text-night-300 underline underline-offset-4 hover:text-coral-400"
-          onClick={() => document.getElementById('stories')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => document.getElementById('tips')?.scrollIntoView({ behavior: 'smooth' })}
         >
-          Skip to the posts
+          Skip this story
         </button>
       </div>
     </section>

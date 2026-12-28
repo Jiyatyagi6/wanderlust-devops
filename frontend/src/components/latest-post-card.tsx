@@ -18,9 +18,12 @@ export default function LatestPostCard({
     <Reveal from="right" testId={testId}>
       <motion.div
         className="glass glass-shine cursor-pointer rounded-2xl p-3 transition-shadow duration-300 hover:shadow-xl hover:shadow-coral-500/40"
-        whileHover={{ scale: 1.04, x: -6 }}
-        whileTap={{ scale: 0.96 }}
+        whileHover={{ y: -3 }}
+        whileTap={{ scale: 0.99 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        role="link"
+        tabIndex={0}
+        onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.click()}
         onClick={() => navigate(`/details-page/${slug}/${post._id}`, { state: { post } })}
       >
         <div className="flex">

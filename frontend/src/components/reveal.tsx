@@ -9,9 +9,9 @@ interface RevealProps {
 }
 
 const start = {
-  bottom: { opacity: 0, y: 60, scale: 0.95 },
-  left: { opacity: 0, x: -80 },
-  right: { opacity: 0, x: 80 },
+  bottom: { opacity: 0, y: 24 },
+  left: { opacity: 0, x: -24 },
+  right: { opacity: 0, x: 24 },
 };
 
 export default function Reveal({ children, className, testId, from = 'bottom' }: RevealProps) {
@@ -20,9 +20,9 @@ export default function Reveal({ children, className, testId, from = 'bottom' }:
       className={className}
       data-testid={testId}
       initial={start[from]}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
     >
       {children}
     </motion.div>

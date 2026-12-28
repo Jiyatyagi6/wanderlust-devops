@@ -1,268 +1,231 @@
 import axios from 'axios';
-import { ChangeEvent, FormEvent, useState, useEffect } from 'react';
+import { ChangeEvent, FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import navigateBackBlackIcon from '@/assets/svg/navigate-back-black.svg';
-import navigateBackWhiteIcon from '@/assets/svg/navigate-back-white.svg';
-import ModalComponent from '@/components/modal';
 import CategoryPill from '@/components/category-pill';
+import FormField from '@/components/form-field';
+import ModalComponent from '@/components/modal';
+import PageLayout from '@/layouts/page-layout';
+import { apiUrl, errorMessage } from '@/utils/api';
 import { categories } from '@/utils/category-colors';
+import { readingMinutes } from '@/utils/post-text';
 
-type FormData = {
-  title: string;
-  authorName: string;
-  imageLink: string;
-  categories: string[];
-  description: string;
-  isFeaturedPost: boolean;
+const MAX_CATEGORIES = 3;
+
+const emptyPost = {
+  title: '',
+  authorName: '',
+  imageLink: '',
+  categories: [] as string[],
+  description: '',
+  isFeaturedPost: false,
 };
-function AddBlog() {
-  const [selectedImage, setSelectedImage] = useState<string>('');
 
-  const handleImageSelect = (imageUrl: string) => {
-    setSelectedImage(imageUrl);
-  };
+type FormData = typeof emptyPost;
+type Errors = Partial<Record<keyof FormData, string>>;
 
-  const [modal, setmodal] = useState(false);
-  const [formData, setFormData] = useState<FormData>({
-    title: '',
-    authorName: '',
-    imageLink: '',
-    categories: [],
-    description: '',
-    isFeaturedPost: false,
-  });
-
-  //checks the length of the categories array and if the category is already selected
-  const isValidCategory = (category: string): boolean => {
-    return formData.categories.length >= 3 && !formData.categories.includes(category);
-  };
-
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
-  const handleCategoryClick = (category: string) => {
-    if (isValidCategory(category)) return;
-
-    if (formData.categories.includes(category)) {
-      setFormData({
-        ...formData,
-        categories: formData.categories.filter((cat) => cat !== category),
-      });
-    } else {
-      setFormData({
-        ...formData,
-        categories: [...formData.categories, category],
-      });
-    }
-  };
-
-  const handleselector = () => {
-    setFormData({
-      ...formData,
-      imageLink: selectedImage,
-    });
-    setmodal(false);
-  };
-  const handleCheckboxChange = () => {
-    setFormData({ ...formData, isFeaturedPost: !formData.isFeaturedPost });
-  };
-  const validateFormData = () => {
-    if (
-      !formData.title ||
-      !formData.authorName ||
-      !formData.imageLink ||
-      !formData.description ||
-      formData.categories.length === 0
-    ) {
-      toast.error('All fields must be filled out.');
-      return false;
-    }
-    const imageLinkRegex = /\.(jpg|jpeg|png|webp)$/i;
-    if (!imageLinkRegex.test(formData.imageLink)) {
-      toast.error('Image URL must end with .jpg, .jpeg, .webp or .png');
-      return false;
-    }
-    if (formData.categories.length > 3) {
-      toast.error('Select up to three categories.');
-      return false;
-    }
-
-    return true;
-  };
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (validateFormData()) {
-      try {
-        const response = await axios.post(import.meta.env.VITE_API_PATH + '/api/posts/', formData);
-
-        if (response.status === 200) {
-          toast.success('Blog post successfully created!');
-          navigate('/');
-        } else {
-          toast.error('Error: ' + response.data.message);
-        }
-      } catch (err: any) {
-        toast.error('Error: ' + err.message);
-      }
-    }
-  };
-  const navigate = useNavigate();
-  const [isDarkMode, setIsDarkMode] = useState<boolean | null>(null);
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('theme');
-    setIsDarkMode(storedTheme === 'dark');
-  }, []);
-
-  function Asterisk() {
-    return <span className="dark:text-dark-tertiary">*</span>;
+function findErrors(post: FormData): Errors {
+  const errors: Errors = {};
+  if (!post.title.trim()) errors.title = 'Write a title.';
+  if (!post.description.trim()) errors.description = 'Write your story.';
+  if (!post.authorName.trim()) errors.authorName = 'Write your name or a pen name.';
+  if (!/^https?:\/\/.+\.(jpg|jpeg|png|webp)$/i.test(post.imageLink)) {
+    errors.imageLink = 'Use an image link that ends with .jpg, .jpeg, .png or .webp.';
   }
-
-  return (
-    <div className="flex-grow cursor-default px-6 py-8">
-      <div className="mb-4 flex justify-center">
-        <div className="flex w-[32rem] items-center justify-start space-x-4 md:w-5/6 lg:w-4/6 ">
-          <div className="w-fit cursor-pointer">
-            <img
-              src={isDarkMode ? navigateBackWhiteIcon : navigateBackBlackIcon}
-              onClick={() => navigate(-1)}
-              className="active:scale-click h-5 w-10"
-            />
-          </div>
-          <h2 className="cursor-text text-lg font-semibold text-light-primary dark:text-dark-primary md:text-xl lg:text-2xl">
-            Create Blog
-          </h2>
-        </div>
-      </div>
-      <div className="flex justify-center">
-        <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 md:w-5/6 lg:w-2/3">
-          <div className="mb-2 flex items-center">
-            <label className="flex items-center">
-              <span className="px-2 text-base font-medium text-light-secondary dark:text-dark-secondary">
-                Is this a featured blog?
-              </span>
-              <input
-                type="checkbox"
-                name="isFeaturedPost"
-                className="ml-2 h-5 w-5 cursor-pointer rounded-full accent-coral-500"
-                checked={formData.isFeaturedPost}
-                onChange={handleCheckboxChange}
-              />
-            </label>
-          </div>
-
-          <div className="mb-2">
-            <div className="px-2 py-1 font-medium text-light-secondary dark:text-dark-secondary">
-              Blog title <Asterisk />
-            </div>
-            <input
-              type="text"
-              name="title"
-              placeholder="Travel Bucket List for this Year"
-              autoComplete="off"
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
-              value={formData.title}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="mb-1">
-            <div className="px-2 py-1 font-medium text-light-secondary dark:text-dark-secondary">
-              Blog content <Asterisk />
-            </div>
-            <textarea
-              name="description"
-              placeholder="Start writing here&hellip;"
-              rows={5}
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
-              value={formData.description}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="mb-2">
-            <div className="px-2 py-1 font-medium text-light-secondary dark:text-dark-secondary">
-              Author name <Asterisk />
-            </div>
-            <input
-              type="text"
-              name="authorName"
-              placeholder="Shree Sharma"
-              className="w-full rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary"
-              value={formData.authorName}
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="px-2 py-1 font-medium text-light-secondary dark:text-dark-secondary">
-            Blog cover image
-            <span className="text-xs tracking-wide text-light-info dark:text-dark-tertiary">
-              &nbsp;(jpg/png/webp)&nbsp;
-            </span>
-            <Asterisk />
-          </div>
-          <div className="mb-4 flex justify-between gap-2 md:gap-4">
-            <input
-              type="url"
-              id="imagelink"
-              name="imageLink"
-              placeholder="https://&hellip;"
-              autoComplete="off"
-              className="w-3/4 rounded-lg bg-white/70 p-3 outline-none ring-coral-500 placeholder:text-sm placeholder:text-light-tertiary focus:ring-2 dark:bg-night-900/70 dark:text-night-50 dark:placeholder:text-dark-tertiary lg:w-10/12"
-              value={formData.imageLink}
-              onChange={handleInputChange}
-            />
-            <button
-              type="button"
-              className="lg:text-md active:scale-click btn-brand w-1/4 rounded-lg text-xs md:text-sm lg:w-2/12 lg:px-4 lg:py-3"
-              onClick={() => {
-                setmodal(true);
-              }}
-            >
-              Pick image
-            </button>
-          </div>
-          <div className="mb-4 flex flex-col">
-            <label className="px-2 pb-1 font-medium text-light-secondary dark:text-dark-secondary md:mr-4 md:w-fit">
-              Categories
-              <span className="text-xs tracking-wide text-light-info dark:text-dark-tertiary">
-                &nbsp;(max 3 categories)&nbsp;
-              </span>
-              <Asterisk />
-            </label>
-            <div className="flex flex-wrap gap-3 rounded-lg p-2">
-              {categories.map((category, index) => (
-                <span key={`${category}-${index}`} onClick={() => handleCategoryClick(category)}>
-                  <CategoryPill
-                    category={category}
-                    selected={formData.categories.includes(category)}
-                    disabled={isValidCategory(category)}
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="active:scale-click btn-brand flex w-full items-center justify-center rounded-lg px-12 py-3 text-base font-semibold md:mx-1 md:w-fit"
-          >
-            Post blog
-          </button>
-        </form>
-        <ModalComponent
-          selectedImage={selectedImage}
-          handleImageSelect={handleImageSelect}
-          handleSelector={handleselector}
-          setModal={setmodal}
-          modal={modal}
-        />
-      </div>
-    </div>
-  );
+  if (post.categories.length === 0) errors.categories = 'Choose at least one topic.';
+  return errors;
 }
 
-export default AddBlog;
+export default function AddBlog() {
+  const navigate = useNavigate();
+  const [post, setPost] = useState<FormData>(emptyPost);
+  const [checked, setChecked] = useState(false); // errors show after the first try to publish
+  const [sending, setSending] = useState(false);
+  const [modal, setModal] = useState(false);
+  const [selectedImage, setSelectedImage] = useState('');
+  const errors: Errors = checked ? findErrors(post) : {};
+
+  const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setPost({ ...post, [event.target.name]: event.target.value });
+
+  const toggleCategory = (category: string) =>
+    setPost({
+      ...post,
+      categories: post.categories.includes(category)
+        ? post.categories.filter((name) => name !== category)
+        : [...post.categories, category],
+    });
+
+  const publish = async (event: FormEvent) => {
+    event.preventDefault();
+    setChecked(true);
+    if (Object.keys(findErrors(post)).length > 0) {
+      toast.error('Some fields need your attention.');
+      return;
+    }
+    setSending(true);
+    try {
+      await axios.post(apiUrl('/api/posts/'), post);
+      toast.success('Your story is published!');
+      navigate('/#stories');
+    } catch (reason) {
+      toast.error(errorMessage(reason));
+      setSending(false);
+    }
+  };
+
+  return (
+    <PageLayout
+      narrow
+      title="Write a story"
+      intro="Share a place, a route or something that you learned on the way. Everyone who opens this website can read it."
+    >
+      <form noValidate onSubmit={publish} className="glass space-y-6 rounded-3xl p-6 md:p-10">
+        <FormField label="Title" error={errors.title}>
+          {(field) => (
+            <input
+              {...field}
+              name="title"
+              autoComplete="off"
+              placeholder="Three quiet days in the mountains"
+              value={post.title}
+              onChange={change}
+            />
+          )}
+        </FormField>
+
+        <FormField
+          label="Your story"
+          error={errors.description}
+          hint={
+            post.description.trim()
+              ? `${readingMinutes(
+                  post.description
+                )} min read. Start a line with ## to make a heading.`
+              : 'Start a line with ## to make a heading. Two or more headings also make a list of contents.'
+          }
+        >
+          {(field) => (
+            <textarea
+              {...field}
+              name="description"
+              rows={10}
+              placeholder="Where did you go, and what should others know?"
+              value={post.description}
+              onChange={change}
+            />
+          )}
+        </FormField>
+
+        <FormField label="Author name" error={errors.authorName}>
+          {(field) => (
+            <input
+              {...field}
+              name="authorName"
+              autoComplete="name"
+              value={post.authorName}
+              onChange={change}
+            />
+          )}
+        </FormField>
+
+        <FormField
+          label="Cover image"
+          error={errors.imageLink}
+          hint="Paste a link to an image that you may use, or choose one of ours."
+        >
+          {(field) => (
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <input
+                {...field}
+                type="url"
+                name="imageLink"
+                autoComplete="off"
+                placeholder="https://"
+                value={post.imageLink}
+                onChange={change}
+              />
+              <button
+                type="button"
+                className="btn-quiet btn shrink-0"
+                onClick={() => setModal(true)}
+              >
+                Pick image
+              </button>
+            </div>
+          )}
+        </FormField>
+        {post.imageLink && !findErrors(post).imageLink && (
+          <img
+            src={post.imageLink}
+            alt="Preview of the cover"
+            className="h-48 w-full rounded-2xl object-cover"
+          />
+        )}
+
+        <fieldset>
+          <legend className="mb-2 font-medium text-light-title dark:text-dark-title">
+            Topics (up to {MAX_CATEGORIES})
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => {
+              const selected = post.categories.includes(category);
+              const disabled = !selected && post.categories.length >= MAX_CATEGORIES;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={selected}
+                  disabled={disabled}
+                  onClick={() => toggleCategory(category)}
+                >
+                  <CategoryPill
+                    category={category}
+                    selected={selected}
+                    disabled={disabled}
+                    className="px-4 py-2 text-sm"
+                  />
+                </button>
+              );
+            })}
+          </div>
+          {errors.categories && (
+            <p className="mt-2 text-sm font-medium text-coral-700 dark:text-coral-300">
+              {errors.categories}
+            </p>
+          )}
+        </fieldset>
+
+        <label className="flex items-center gap-3 text-light-title dark:text-dark-title">
+          <input
+            type="checkbox"
+            className="h-5 w-5 accent-coral-500"
+            checked={post.isFeaturedPost}
+            onChange={() => setPost({ ...post, isFeaturedPost: !post.isFeaturedPost })}
+          />
+          Show this story in the featured list
+        </label>
+
+        <div className="flex flex-wrap gap-3 border-t border-night-500/20 pt-6">
+          <button type="submit" disabled={sending} className="btn-brand btn disabled:opacity-60">
+            {sending ? 'Publishing…' : 'Publish story'}
+          </button>
+          <button type="button" className="btn-quiet btn" onClick={() => navigate(-1)}>
+            Cancel
+          </button>
+        </div>
+      </form>
+      <ModalComponent
+        selectedImage={selectedImage}
+        handleImageSelect={setSelectedImage}
+        handleSelector={() => {
+          setPost({ ...post, imageLink: selectedImage });
+          setModal(false);
+        }}
+        setModal={setModal}
+        modal={modal}
+      />
+    </PageLayout>
+  );
+}

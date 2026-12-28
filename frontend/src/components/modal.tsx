@@ -19,10 +19,10 @@ const ModalComponent: React.FC<ModalProps> = ({
     <>
       {modal && (
         <div
-          className="relative z-10"
+          className="relative z-30"
           aria-labelledby="modal-title"
           role="dialog"
-          aria-modal="false"
+          aria-modal="true"
         >
           <div className="fixed inset-0 bg-night-800/50 bg-opacity-75 transition-opacity"></div>
 
@@ -40,8 +40,10 @@ const ModalComponent: React.FC<ModalProps> = ({
                       </h3>
                       <div className="mt-2">
                         <div className="grid grid-cols-3 gap-4">
-                          {imageUrls.map((imageUrl) => (
-                            <div
+                          {imageUrls.map((imageUrl, index) => (
+                            <button
+                              type="button"
+                              aria-pressed={selectedImage === imageUrl}
                               key={imageUrl}
                               className={`aspect-square cursor-pointer overflow-clip border ${
                                 selectedImage === imageUrl
@@ -52,10 +54,10 @@ const ModalComponent: React.FC<ModalProps> = ({
                             >
                               <img
                                 src={imageUrl}
-                                alt={`Image ${imageUrl}`}
+                                alt={`Travel photo ${index + 1}`}
                                 className="h-full w-full object-cover"
                               />
-                            </div>
+                            </button>
                           ))}
                         </div>
                       </div>
